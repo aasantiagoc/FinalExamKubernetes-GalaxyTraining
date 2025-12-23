@@ -1,0 +1,18 @@
+#Listar todos los namespaces
+> kubectl get namespaces
+
+#Describir namespace
+> kubectl describe namespace default
+
+#Crear un namespace
+> kubectl create namespace dev
+
+#Eliminar un namespace
+> kubectl delete namespace dev
+
+#Ver Ns por defecto
+> kubectl config current-context
+
+#Cambiar Ns por defecto
+> kubectl config set-context --current --namespace=dev
+

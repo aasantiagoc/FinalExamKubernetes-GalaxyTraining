@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  namespace: dev
+  name: planningpoker-api-deployment
+  labels:
+    app: planningpoker-api-v1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: planningpoker-api-v1
+  template:
+    metadata:      
+      labels:
+        app: planningpoker-api-v1
+    spec:
+      containers:
+      - name: planningpoker-api         
+        image: dodebugger/planningpoker-api:1.0.2
+        imagePullPolicy: IfNotPresent
+        ports:
+          - name: http
+            containerPort: 8080                                       
+        env:
+        - name: ASPNETCORE_ENVIRONMENT
+          valueFrom:
+            configMapKeyRef:
+              name: planningpoker-frontend-config
+              key: ENVIRONMENT
+        - name: CORS_ORIGINS
+          valueFrom:
+            configMapKeyRef:
+              name: planningpoker-frontend-config
+              key: CORS_ORIGINS
+        - name: ASPNETCORE_URLS
+          valueFrom:
+            configMapKeyRef:
+              name: planningpoker-frontend-config
+              key: ASPNETCORE_URLS
+        - name: ConnectionStrings__MySqlConnection
+          valueFrom:
+            secretKeyRef:
+              name: planningpoker-api-secret
+              key: CONNECTION_MYSQL
+        - name: Jwt__Key
+          valueFrom:
+            secretKeyRef:
+              name: planningpoker-api-secret
+              key: JWT_SECRET
+        - name: Jwt__Issuer
+          valueFrom:
+            secretKeyRef:
+              name: planningpoker-api-secret
+              key: JWT_ISSUER
+        - name: Jwt__Audience
+          valueFrom:
+            secretKeyRef:
+              name: planningpoker-api-secret
+              key: JWT_AUDIENCE
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"

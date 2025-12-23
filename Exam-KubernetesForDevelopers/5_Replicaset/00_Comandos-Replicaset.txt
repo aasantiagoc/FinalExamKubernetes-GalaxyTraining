@@ -1,0 +1,16 @@
+F:\Cursos\20_Kubernetes\Examen\Exam-KubernetesForDevelopers\5_Replicaset
+
+function prompt {
+    "PS $(Split-Path -Leaf (Get-Location))> "
+}
+
+kubectl apply -f .\02_0_planningpoker-api-replicaset.yaml
+
+apt-get update
+apt-get install -y curl
+
+kubectl scale rs planningpoker-api-replicaset --replicas=5
+
+kubectl expose rs planningpoker-api-replicaset --name=planningpoker-rs-api-service --type=NodePort --port=8080 --target-port=8080 -n dev
+
+minikube service planningpoker-rs-api-service --url -n dev

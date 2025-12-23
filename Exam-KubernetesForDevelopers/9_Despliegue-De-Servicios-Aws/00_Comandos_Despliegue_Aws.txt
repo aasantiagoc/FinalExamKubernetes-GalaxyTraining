@@ -1,0 +1,32 @@
+
+#Validar si cliente esta instalado.
+aws --version
+
+#Configurar, conectar
+aws configure
+
+#Access key ID: AKIAY246QUYTROQ756UJ
+#Secret: ***************************************
+
+#Probar conexión
+aws sts get-caller-identity
+
+#Listar clusteres
+
+aws eks list-clusters --region us-east-1
+
+#Conectar eks
+aws eks update-kubeconfig --region sa-east-1 --name training-galaxy-final-exam
+
+===========================
+function prompt {
+    "PS $(Split-Path -Leaf (Get-Location))> "
+}
+=========================
+
+kubectl exec -it planningpoker-db-deployment-5c657bcfb5-zgtqx -n dev -- bash
+
+
+kubectl apply -f .\03_UpdateConfigmap.yaml
+kubectl rollout restart deployment planningpoker-app-deployment -n dev
+kubectl rollout restart deployment planningpoker-api-deployment -n dev

@@ -1,0 +1,31 @@
+
+minikube addons enable ingress
+minikube tunnel
+
+function prompt {
+    "PS $(Split-Path -Leaf (Get-Location))> "
+}
+
+--
+
+kubectl get ingress
+
+apt update
+apt install -y curl
+
+
+kubectl rollout restart deployment planningpoker-app-deployment 
+
+kubectl rollout restart deployment ingress-nginx-controller -n ingress-nginx
+
+
+#Eliminar BBDD
+show databases;
+drop database planningpokerdb;
+
+#Apagar Mysql
+kubectl scale deployment planningpoker-db-deployment --replicas=0 -n dev
+
+#Encender Mysql
+kubectl scale deployment planningpoker-db-deployment --replicas=1 -n dev
+

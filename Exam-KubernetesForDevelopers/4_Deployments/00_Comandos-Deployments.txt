@@ -1,0 +1,7 @@
+
+kubectl get all -n dev
+kubectl exec -it pod/planningpoker-api-deployment-7b5bf89968-bp7ld -n dev -- bash
+apt-get update
+apt-get install -y curl
+
+kubectl scale deployment planningpoker-api-deployment --replicas=3 -n dev

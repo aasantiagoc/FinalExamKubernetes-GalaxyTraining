@@ -1,0 +1,33 @@
+>>>>>>>>>>>>>>>>>>>>>><<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+#Crear un pod
+> kubectl run exam-k8s --image=mongo
+#Ver pods
+> kubectl get pods
+
+#Eliminar pod
+> kubectl delete pod exam-k8s
+
+#Crear un pod con puerto expuesto
+> kubectl run exam-k8s --image=mongo --port=27017
+
+#Crear un pod con variables de entorno
+> kubectl run exam-k8s --image=mongo --port=27017 --env="MONGO_INITDB_ROOT_USERNAME=admin" --env="MONGO_INITDB_ROOT_PASSWORD=admin123"
+
+#Ingresar a un pod
+> kubectl exec -it exam-k8s -- /bin/bash
+
+#Dentro del Pod, ingresar a la base de datos
+/# mongosh -u admin -p admin123
+/# show collections
+/# db.createCollection("Courses")
+/# db.Courses.insertOne({nombre:"KubernetesForDevelopers", año: "2025", institucion:"Galaxy Training"})
+/# db.Courses.find()
+
+#Exponer pod para acceso desde Local
+> kubectl expose pod exam-k8s --type=NodePort --port=27017 --target-port=27017
+
+#Ver puerto de pod expuesto
+> kubectl get svc exam-k8s
+> minikube service exam-k8s --url
+>>>>>>>>>>>>>>>>>>>>>>>><<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+

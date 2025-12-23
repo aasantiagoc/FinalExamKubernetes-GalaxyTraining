@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: 
+  name: planningpoker-frontend-config
+  namespace: dev
+data:
+  API_BASE_URL: "http://k8s-dev-planning-386f2b571a-1364e8226d4c93f4.elb.sa-east-1.amazonaws.com:8181/api"
+  ENVIRONMENT: "Production"
+  CORS_ORIGINS: "http://k8s-dev-planning-094af0ad71-d8d915a868c17586.elb.sa-east-1.amazonaws.com:3030,http://k8s-dev-planning-094af0ad71-d8d915a868c17586.elb.sa-east-1.amazonaws.com:3000,http://127.0.0.1:3030,http://127.0.0.1:3000"
+  ASPNETCORE_URLS: "http://+:80"

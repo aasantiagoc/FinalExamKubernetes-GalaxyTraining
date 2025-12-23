@@ -1,0 +1,23 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: planningpoker-healthcheck-manual
+  namespace: dev
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: healthcheck
+        image: curlimages/curl:8.5.0
+        command:
+        - sh
+        - -c
+        - |
+          echo "Checking Planning Poker API..."
+
+          RESPONSE=$(curl -s -w "\nHTTP_STATUS:%{http_code}" \
+            http://planningpoker-api-v1-service.dev.svc.cluster.local:8181/health)
+
+          echo "$RESPONSE"

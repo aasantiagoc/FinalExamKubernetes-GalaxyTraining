@@ -1,0 +1,45 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: 
+  name: planningpoker-frontend-config
+  namespace: dev
+data:
+  API_BASE_URL: "/backend/api"
+  ENVIRONMENT: "Production"
+  CORS_ORIGINS: "http://localhost:3030,http://localhost:3000,http://127.0.0.1:3030,http://127.0.0.1:3000"
+  ASPNETCORE_URLS: "http://+:80"
+
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: planningpoker-api-secret
+  namespace: dev
+type: Opaque
+data:
+  MYSQL_HOST: c3J2LWRiLW15c3Fs   # Base64
+  MYSQL_USER: cm9vdA== #Base64
+  MYSQL_PASSWORD: MTIzNDU2 #Base64
+  JWT_SECRET: MjkyODVjZTRlNDEzZDg1MzJiYTQ0M2U2NGNhNTZmYjI= #Base64
+  JWT_AUDIENCE: ZGVidWdnZXI= #Base64
+  JWT_ISSUER: ZG9kZWJ1Z2dlci5jb20= #Base64
+  CONNECTION_MYSQL: U2VydmVyPXBsYW5uaW5ncG9rZXItZGItc2VydmljZTtQb3J0PTMzMDY7RGF0YWJhc2U9cGxhbm5pbmdwb2tlcmRiO1VzZXI9cm9vdDtQYXNzd29yZD0xMjM0NTY= #Base64
+
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: planningpoker-db-secret
+  namespace: dev
+type: Opaque
+data:
+  MYSQL_ROOT_PASSWORD: MTIzNDU2
+  MYSQL_DATABASE: cGxhbm5pbmdwb2tlcmRi
+  MYSQL_USER: cm9vdA==
+  MYSQL_PASSWORD: MTIzNDU2

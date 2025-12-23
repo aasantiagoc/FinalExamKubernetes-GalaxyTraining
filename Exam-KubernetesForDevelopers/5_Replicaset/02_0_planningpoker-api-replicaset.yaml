@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  namespace: dev
+  name: planningpoker-api-replicaset
+  labels:
+    app: planningpoker-rs-api-v1
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: planningpoker-rs-api-v1
+  template:
+    metadata:      
+      labels:
+        app: planningpoker-rs-api-v1
+    spec:
+      containers:
+      - name: planningpoker-api         
+        image: dodebugger/planningpoker-api:1.0.2
+        imagePullPolicy: IfNotPresent
+        ports:
+          - name: http
+            containerPort: 8080                                       
+        env:
+        - name: ASPNETCORE_ENVIRONMENT
+          value: "Production"
+        - name: ASPNETCORE_URLS
+          value: "http://+:8080"
+        - name: ConnectionStrings__MySqlConnection
+          value: "Server=planningpoker-db-service;Port=3306;Database=planningpokerdbdevexit;User=root;Password=123456"
+        - name: Jwt__Key
+          value: "29285ce4e413d8532ba443e64ca56fb2"
+        - name: Jwt__Issuer
+          value: "dodebugger.com"
+        - name: Jwt__Audience
+          value: "debugger"
+        - name: CORS_ORIGINS
+          value: "http://localhost:3030,http://localhost:3000"
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"

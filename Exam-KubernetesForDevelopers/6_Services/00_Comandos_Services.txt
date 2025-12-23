@@ -1,0 +1,11 @@
+kubectl apply -f .\02_0_planningpoker-api-deployment.yaml
+
+kubectl apply -f .\02_1_planningpoker-api-service.yaml
+
+kubectl apply -f .\02_2_planningpoker-api-service-LB.yaml
+
+minikube tunnel
+
+minikube service planningpoker-app-lb-v1-service --url -n dev
+
+http://127.0.0.1:3000

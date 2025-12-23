@@ -1,0 +1,11 @@
+#Crear pod desde archivo yaml
+> kubectl apply -f create-pod.yaml 
+
+#Ver pods 
+> kubectl get pods
+
+#Detalles del pod
+> kubectl describe pod exam-k8s-pod
+
+#Eliminar pod
+> kubectl delete -f create-pod.yaml 

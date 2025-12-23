@@ -1,0 +1,6 @@
+function prompt {
+    "PS $(Split-Path -Leaf (Get-Location))> "
+}
+---
+
+kubectl exec -it pod/planningpoker-db-deployment-7fff5b859d-z4zjt -n dev -- bash

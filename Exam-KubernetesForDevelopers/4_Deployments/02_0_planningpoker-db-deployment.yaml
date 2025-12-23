@@ -1,0 +1,39 @@
+apiVersion: apps/v1       # Versión de la API de Kubernetes usada para crear Deployments
+kind: Deployment          # Tipo de recurso: un Deployment administra replicas de Pods
+metadata:
+  namespace: dev            # Namespace donde será creado este Deployment
+  name: planningpoker-db-deployment   # Nombre del Deployment (debe ser único en el namespace)
+  labels:
+    app: planningpoker-db-v1          # Etiqueta que identifica este componente (solo BD)
+spec:
+  replicas: 1   # BD debe mantenerse en 1 réplica (MySQL NO soporta réplicas así nomás)
+  selector:
+    matchLabels:
+      name: db-mysql
+      app: planningpoker-db-v1         # Selector que indica qué Pods pertenecen al Deployment
+                                       # Debe coincidir exactamente con las labels de los Pods
+  template:                            # Plantilla del Pod que será creado por el Deployment
+    metadata:
+      name: planningpoker-db-v1     # Nombre del Pod (Kubernetes agregará un sufijo)
+      labels:
+        name: db-mysql
+        app: planningpoker-db-v1       # Label del Pod. Debe coincidir con "matchLabels"
+    spec:
+      containers:
+      - name: mysql                    # Nombre interno del contenedor
+        image: mysql:8.0               # Imagen oficial de MySQL versión 8.0
+        ports:
+        - containerPort: 3306         # Puerto expuesto dentro del contenedor
+          name: mysql
+        env:                           # Variables de entorno requeridas por la imagen MySQL
+        - name: MYSQL_ROOT_PASSWORD
+          value: '123456'              # Contraseña del root (mala práctica en texto plano)
+        - name: MYSQL_DATABASE
+          value: 'planningpokerdb'     # BD inicial que MySQL creará automáticamente
+        resources:                     # Límites y solicitudes de recursos del contenedor
+          requests:
+            memory: "256Mi"            # Cantidad mínima de RAM garantizada para el Pod
+            cpu: "250m"                # 0.25 CPU garantizada
+          limits:
+            memory: "512Mi"            # Máximo de RAM que puede consumir
+            cpu: "500m"                # Máximo de 0.5 CPU
